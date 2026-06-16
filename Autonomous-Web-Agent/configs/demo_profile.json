@@ -1,0 +1,21 @@
+{
+    "identity": {
+        "first_name": "Full",
+        "last_name": "Name",
+        "email": "candidate@example.com",
+        "phone": "+1-555-0123"
+    },
+    "location": {
+        "address": "123 Innovation Drive",
+        "city": "Tech City",
+        "state": "CA",
+        "postal_code": "90210",
+        "country": "USA"
+    },
+    "professional_background": {
+        "role": "Senior AI Engineer",
+        "experience_years": 8,
+        "specialties": ["Agentic Workflows", "Computer Vision", "LLM Orchestration"],
+        "summary": "Experienced engineer focused on building autonomous systems and scalable AI architectures."
+    }
+}

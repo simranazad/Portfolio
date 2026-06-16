@@ -1,0 +1,42 @@
+{
+    "soc_interface": {
+        "dashboard": {
+            "title": "Sentinel SOC | Security Operations Center",
+            "branding": "Project Sentinel",
+            "theme": {
+                "primary": "#4f46e5",
+                "danger": "#ef4444",
+                "warning": "#f59e0b",
+                "background": "#0f172a"
+            }
+        },
+        "alert_engine": {
+            "detection_delay": 5000,
+            "max_active_alerts": 10,
+            "auto_archive_timeout": 30000
+        },
+        "event_definitions": [
+            {
+                "id": "EVT-001",
+                "type": "phishing_attempt",
+                "severity": "high",
+                "description": "Suspicious email from external domain mimicking internal service.",
+                "indicators": [
+                    "mismatched_url",
+                    "urgent_tone",
+                    "suspicious_sender"
+                ]
+            },
+            {
+                "id": "EVT-002",
+                "type": "data_exfiltration",
+                "severity": "critical",
+                "description": "Large outbound data transfer detected to recognized cloud storage provider.",
+                "indicators": [
+                    "high_volume",
+                    "unauthorized_destination"
+                ]
+            }
+        ]
+    }
+}

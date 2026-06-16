@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinel SOC Dashboard | Portfolio</title>
+    <style>
+        :root {
+            --bg-dark: #020617;
+            --sidebar: #0f172a;
+            --card: #1e293b;
+            --accent: #3b82f6;
+            --danger: #ef4444;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: var(--sidebar);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-panel {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .header {
+            padding: 16px 24px;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .alert-feed {
+            padding: 24px;
+            overflow-y: auto;
+            flex-grow: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .alert-card {
+            background: var(--card);
+            border-radius: 8px;
+            padding: 20px;
+            border-left: 4px solid var(--accent);
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .alert-card:hover {
+            transform: translateY(-4px);
+            background: #27354d;
+        }
+
+        .alert-card.high {
+            border-left-color: var(--danger);
+        }
+
+        .severity {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .severity.high {
+            color: var(--danger);
+        }
+
+        .description {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            margin-top: 10px;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 20px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .stat-val {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--text-dim);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2 style="color: var(--accent); margin-bottom: 40px;">Sentinel SOC</h2>
+        <nav style="flex-grow: 1;">
+            <div style="padding: 10px 0; color: var(--accent);">● Incident Feed</div>
+            <div style="padding: 10px 0; opacity: 0.5;">Threat Map</div>
+            <div style="padding: 10px 0; opacity: 0.5;">Endpoint Analysis</div>
+            <div style="padding: 10px 0; opacity: 0.5;">Policy Manager</div>
+        </nav>
+        <div style="font-size: 0.8rem; color: var(--text-dim);">SYSTEM STATUS: ONLINE</div>
+    </div>
+
+    <div class="main-panel">
+        <div class="header">
+            <div>
+                <h1 style="font-size: 1.25rem; margin: 0;">Global Incident Stream</h1>
+                <span style="font-size: 0.8rem; color: var(--text-dim);">Live security event monitoring</span>
+            </div>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-val" id="active-count">2</span>
+                    <span class="stat-label">ACTIVE ALERTS</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-val" style="color: var(--danger);">1</span>
+                    <span class="stat-label">CRITICAL</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert-feed" id="feed">
+            <div class="alert-card high">
+                <span class="severity high">Critical Alert</span>
+                <h3>EVT-001: Suspicious Domain Access</h3>
+                <p class="description">Outbound connection detected to high-risk TLD from terminal HR-DEPT-9.</p>
+                <div style="margin-top: 15px;">
+                    <button
+                        style="background: var(--danger); color: white; border: none; padding: 6px 12px; border-radius: 4px; font-size: 0.8rem; cursor: pointer;">ISOLATE
+                        HOST</button>
+                    <button
+                        style="background: transparent; color: white; border: 1px solid rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 4px; font-size: 0.8rem; cursor: pointer; margin-left: 10px;">DISMISS</button>
+                </div>
+            </div>
+            <div class="alert-card">
+                <span class="severity" style="color: var(--accent);">Medium Alert</span>
+                <h3>EVT-002: Unusual Login Pattern</h3>
+                <p class="description">Multiple failed authentication attempts followed by successful login from
+                    unexpected geography.</p>
+                <div style="margin-top: 15px;">
+                    <button
+                        style="background: var(--accent); color: white; border: none; padding: 6px 12px; border-radius: 4px; font-size: 0.8rem; cursor: pointer;">FLAG
+                        USER</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Logic to simulate live alert stream
+        setInterval(() => {
+            // Placeholder for dynamic alert generation
+        }, 10000);
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,32 @@
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Private keys / Secrets
+*.pem
+*.key
+secrets.json
+
+# Tooling
+.venv/
+node_modules/
+__pycache__/
+
+# Project specific
+data/*.mp4
+data/clips/
+output/
+usage_report.json
+*.wav
+*.png
